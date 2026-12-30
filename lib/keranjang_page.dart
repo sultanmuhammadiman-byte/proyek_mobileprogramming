@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'keranjang.dart';
 import 'format.dart';
 import 'gambar_menu.dart';
@@ -29,7 +30,10 @@ class _KeranjangPageState extends State<KeranjangPage> {
       appBar: AppBar(title: const Text('Keranjang Saya')),
       body: keranjang.isEmpty
           ? const Center(
-              child: Text('Keranjang masih kosong', style: TextStyle(fontSize: 16)),
+              child: Text(
+                'Keranjang masih kosong',
+                style: TextStyle(fontSize: 16),
+              ),
             )
           : Column(
               children: [
@@ -58,7 +62,10 @@ class _KeranjangPageState extends State<KeranjangPage> {
                           child: ListTile(
                             leading: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: GambarMenu(item['gambar'] as String, size: 56),
+                              child: GambarMenu(
+                                item['gambar'] as String,
+                                size: 56,
+                              ),
                             ),
                             title: Text(item['nama'] as String),
                             subtitle: Text(
@@ -89,7 +96,11 @@ class _KeranjangPageState extends State<KeranjangPage> {
                   decoration: const BoxDecoration(
                     color: Colors.white,
                     boxShadow: [
-                      BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, -2)),
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 8,
+                        offset: Offset(0, -2),
+                      ),
                     ],
                   ),
                   child: Column(
@@ -101,7 +112,10 @@ class _KeranjangPageState extends State<KeranjangPage> {
                           const Text('Total', style: TextStyle(fontSize: 16)),
                           Text(
                             rupiah(totalKeranjang),
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -111,7 +125,9 @@ class _KeranjangPageState extends State<KeranjangPage> {
                         child: ElevatedButton(
                           onPressed: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const CheckoutPage()),
+                            MaterialPageRoute(
+                              builder: (_) => const CheckoutPage(),
+                            ),
                           ),
                           child: const Text('Lanjut ke Pemesanan'),
                         ),

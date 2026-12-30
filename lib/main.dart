@@ -11,7 +11,7 @@ class KertajayaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'KertaJaya Food',
+      title: 'PEMESANAN MAKANANA KA KERTAJAYA',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF1565C0),

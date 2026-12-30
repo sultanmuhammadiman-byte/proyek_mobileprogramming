@@ -14,6 +14,6 @@ int get jumlahItemKeranjang =>
     keranjang.fold(0, (sum, item) => sum + (item['qty'] as int));
 
 int get totalKeranjang => keranjang.fold(
-      0,
-      (sum, item) => sum + (item['harga'] as int) * (item['qty'] as int),
-    );
+  0,
+  (sum, item) => sum + (item['harga'] as int) * (item['qty'] as int),
+);

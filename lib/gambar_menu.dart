@@ -20,9 +20,7 @@ class GambarMenu extends StatelessWidget {
         return SizedBox(
           width: size,
           height: size,
-          child: const Center(
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
+          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
         );
       },
       errorBuilder: (context, error, stack) => Container(

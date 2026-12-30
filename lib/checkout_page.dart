@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'keranjang.dart';
 import 'database_helper.dart';
 import 'pesanan.dart';
@@ -49,7 +50,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
     setState(() => _menyimpan = true);
 
-    final ringkasan = keranjang.map((i) => '${i['nama']} x${i['qty']}').join(', ');
+    final ringkasan = keranjang
+        .map((i) => '${i['nama']} x${i['qty']}')
+        .join(', ');
     final pesanan = Pesanan(
       namaPemesan: _namaController.text.trim(),
       nomorKursi: _kursiController.text.trim(),
@@ -125,7 +128,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 if (teks.isEmpty) return 'Nomor kursi wajib diisi';
                 final nomor = int.tryParse(teks);
                 if (nomor == null) return 'Nomor kursi harus berupa angka';
-                if (nomor < 1 || nomor > 80) return 'Nomor kursi antara 1 sampai 80';
+                if (nomor < 1 || nomor > 80)
+                  return 'Nomor kursi antara 1 sampai 80';
                 return null;
               },
             ),
@@ -171,7 +175,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     )
                   : const Icon(Icons.send),
               label: const Text('Kirim Pesanan'),
-              style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+              ),
             ),
           ],
         ),

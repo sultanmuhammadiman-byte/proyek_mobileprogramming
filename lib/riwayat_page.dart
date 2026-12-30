@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'database_helper.dart';
 import 'pesanan.dart';
 import 'format.dart';
@@ -27,7 +28,10 @@ class _RiwayatPageState extends State<RiwayatPage> {
 
   Future<void> _ubahStatus(Pesanan pesanan, String statusBaru) async {
     final messenger = ScaffoldMessenger.of(context);
-    await DatabaseHelper.instance.updateStatus(pesanan.id!, statusBaru); // UPDATE
+    await DatabaseHelper.instance.updateStatus(
+      pesanan.id!,
+      statusBaru,
+    ); // UPDATE
     if (!mounted) return;
     setState(_muatData);
     messenger.showSnackBar(
@@ -93,7 +97,11 @@ class _RiwayatPageState extends State<RiwayatPage> {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.menu, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      Text(
+                        p.menu,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       Text('${rupiah(p.total)} • ${p.metodeBayar}'),
                       Chip(
                         label: Text(p.status),
@@ -109,7 +117,12 @@ class _RiwayatPageState extends State<RiwayatPage> {
                         icon: const Icon(Icons.edit),
                         onSelected: (status) => _ubahStatus(p, status),
                         itemBuilder: (_) => daftarStatus
-                            .map((s) => PopupMenuItem<String>(value: s, child: Text(s)))
+                            .map(
+                              (s) => PopupMenuItem<String>(
+                                value: s,
+                                child: Text(s),
+                              ),
+                            )
                             .toList(),
                       ),
                       IconButton(

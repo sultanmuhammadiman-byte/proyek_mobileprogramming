@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'keranjang.dart';
 import 'format.dart';
 import 'gambar_menu.dart';
@@ -34,10 +35,7 @@ class _DetailMenuPageState extends State<DetailMenuPage> {
       appBar: AppBar(title: Text(menu['nama'] as String)),
       body: ListView(
         children: [
-          SizedBox(
-            height: 220,
-            child: GambarMenu(menu['gambar'] as String),
-          ),
+          SizedBox(height: 220, child: GambarMenu(menu['gambar'] as String)),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -50,7 +48,10 @@ class _DetailMenuPageState extends State<DetailMenuPage> {
                 const SizedBox(height: 8),
                 Text(
                   menu['nama'] as String,
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -73,7 +74,10 @@ class _DetailMenuPageState extends State<DetailMenuPage> {
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Text('$_qty', style: const TextStyle(fontSize: 20)),
+                      child: Text(
+                        '$_qty',
+                        style: const TextStyle(fontSize: 20),
+                      ),
                     ),
                     IconButton.filledTonal(
                       onPressed: () => setState(() => _qty++),

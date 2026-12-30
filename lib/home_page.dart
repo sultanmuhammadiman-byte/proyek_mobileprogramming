@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'keranjang.dart';
 import 'menu_data.dart';
 import 'format.dart';
@@ -17,7 +18,12 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   bool _tampilGrid = false;
   String _kategori = 'Semua';
-  final List<String> _daftarKategori = const ['Semua', 'Makanan', 'Snack', 'Minuman'];
+  final List<String> _daftarKategori = const [
+    'Semua',
+    'Makanan',
+    'Snack',
+    'Minuman',
+  ];
 
   List<Map<String, dynamic>> get _menuTampil {
     if (_kategori == 'Semua') return menuKereta;
@@ -83,7 +89,10 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.symmetric(horizontal: 8),
               children: _daftarKategori.map((k) {
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 10,
+                  ),
                   child: ChoiceChip(
                     label: Text(k),
                     selected: k == _kategori,
